@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>VELORA | Contemporary Fashion Boutique</title>
+    <meta name="description"
+        content="VELORA: premium contemporary fashion for women, men and kids. Free delivery over ₦150,000, secure online payment with Paystack and Flutterwave.">
+    <meta property="og:title" content="VELORA | Contemporary Fashion Boutique">
+    <meta property="og:description"
+        content="Quiet luxury, made to be lived in. Shop coats, dresses, denim, shoes and accessories.">
+    <meta property="og:type" content="website">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1724709972210-4beb408de580?auto=format&fit=crop&q=70&w=1200&h=630">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"VELORA","description":"Contemporary fashion boutique (demo)","priceRange":"₦₦₦"}</script>
+    <style>
+        /* ===== DESIGN SYSTEM: tokens =====
+   Colour: ivory (page) / stone (panels) / ink (text, buttons) / clay (accent)
+   Type: Cormorant Garamond (display) + Jost (UI/body)   Spacing: 4/8/16/24/40/64
+   Breakpoints: 640 (tablet) · 960 (laptop) · 1200 (desktop) */
+        :root {
+            --ivory: #f6f2ec;
+            --stone: #ebe4d9;
+            --line: #d8cfc1;
+            --taupe: #6f655a;
+            --ink: #141210;
+            --clay: #9a5b46;
+            --ok: #2f6b4f;
+            --bad: #a63d2f;
+            --fd: "Cormorant Garamond", Georgia, serif;
+            --fb: Jost, system-ui, sans-serif;
+            --s1: .25rem;
+            --s2: .5rem;
+            --s3: 1rem;
+            --s4: 1.5rem;
+            --s5: 2.5rem;
+            --s6: 4rem;
+            --t-sm: .8125rem;
+            --t-md: 1rem;
+            --t-lg: 1.25rem;
+            --t-xl: clamp(1.9rem, 3.6vw, 2.8rem);
+            --t-2xl: clamp(2.8rem, 8vw, 6rem)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font: 400 var(--t-md)/1.65 var(--fb);
+            background: var(--ivory);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: var(--fd);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -.01em
+        }
+
+        h1 {
+            font-size: var(--t-2xl)
+        }
+
+        h2 {
+            font-size: var(--t-xl);
+            margin-bottom: var(--s3)
+        }
+
+        h3 {
+            font-size: var(--t-lg)
+        }
+
+        em {
+            font-style: italic
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto
+        }
+
+        ul {
+            padding-left: 1.1rem
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        section,
+        .pg {
+            padding: var(--s6) 0
+        }
+
+        .eyebrow {
+            font-size: var(--t-sm);
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--clay);
+            font-weight: 500
+        }
+
+        .lead {
+            color: var(--taupe);
+            max-width: 56ch
+        }
+
+        .meta {
+            color: var(--taupe);
+            font-size: var(--t-sm)
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px
+        }
+
+        .skip:focus {
+            left: 8px;
+            top: 8px;
+            z-index: 99;
+            background: #fff;
+            padding: 8px 12px
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--clay);
+            outline-offset: 3px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--ink);
+            color: var(--ivory);
+            border: 1px solid var(--ink);
+            font: 500 var(--t-sm)/1 var(--fb);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .25s;
+            min-height: 48px
+        }
+
+        .btn:hover {
+            background: var(--clay);
+            border-color: var(--clay)
+        }
+
+        .btn.line {
+            background: transparent;
+            color: var(--ink)
+        }
+
+        .btn.line:hover {
+            background: var(--ink);
+            color: var(--ivory)
+        }
+
+        .btn.sm {
+            padding: 10px 16px;
+            min-height: 40px
+        }
+
+        .btn[disabled] {
+            opacity: .45;
+            pointer-events: none
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: var(--s4)
+        }
+
+        .announce {
+            background: var(--ink);
+            color: var(--ivory);
+            text-align: center;
+            font-size: var(--t-sm);
+            letter-spacing: .08em;
+            padding: 9px 12px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #f6f2ece8;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 16px
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            letter-spacing: .32em;
+            font-weight: 600
+        }
+
+        nav ul {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            padding: 0;
+            font-size: var(--t-sm);
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        nav a {
+            padding: 6px 0;
+            border-bottom: 1px solid transparent
+        }
+
+        nav a:hover,
+        nav a[aria-current] {
+            border-color: var(--ink)
+        }
+
+        .acts {
+            display: flex;
+            gap: 6px;
+            align-items: center
+        }
+
+        .ib {
+            background: none;
+            border: 0;
+            font: 500 var(--t-sm) var(--fb);
+            letter-spacing: .08em;
+            cursor: pointer;
+            padding: 10px;
+            min-height: 44px;
+            color: var(--ink)
+        }
+
+        .burger {
+            display: none
+        }
+
+        @media(max-width:960px) {
+            .burger {
+                display: inline-block
+            }
+
+            nav ul {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--ivory);
+                padding: 20px;
+                border-bottom: 1px solid var(--line);
+                display: none
+            }
+
+            nav.open ul {
+                display: flex
+            }
+
+            .hide-m {
+                display: none
+            }
+        }
+
+        .hero-g {
+            display: grid;
+            gap: var(--s5);
+            align-items: center;
+            grid-template-columns: 1.05fr 1fr
+        }
+
+        .hero-i {
+            display: block;
+            overflow: hidden;
+            background: var(--stone);
+            aspect-ratio: 4/5
+        }
+
+        .hero-i img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s
+        }
+
+        .hero-i:hover img {
+            transform: scale(1.04)
+        }
+
+        @media(max-width:820px) {
+            .hero-g {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .tiles {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+        }
+
+        .tile {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: var(--stone);
+            display: block
+        }
+
+        .tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .9s
+        }
+
+        .tile:hover img {
+            transform: scale(1.06)
+        }
+
+        .tile span {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            color: #fff;
+            font: 500 1.6rem var(--fd);
+            text-shadow: 0 2px 14px #0008
+        }
+
+        .tile::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 55%, #0006)
+        }
+
+        .tile span {
+            z-index: 1
+        }
+
+        .grid {
+            display: grid;
+            gap: 28px 16px;
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        @media(min-width:640px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        @media(min-width:1100px) {
+            .grid.c4 {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        .pc h3 {
+            font-size: 1.15rem;
+            margin-top: 10px
+        }
+
+        .pr {
+            font-size: var(--t-sm);
+            letter-spacing: .04em
+        }
+
+        .pr s {
+            color: var(--taupe);
+            margin-left: 6px
+        }
+
+        .pi {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: var(--stone)
+        }
+
+        .pi img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            transition: opacity .5s, transform .8s
+        }
+
+        .pi .alt {
+            opacity: 0
+        }
+
+        .pi:hover .alt {
+            opacity: 1
+        }
+
+        .pi:hover img {
+            transform: scale(1.03)
+        }
+
+        .bd {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--ivory);
+            padding: 3px 10px;
+            font-size: .7rem;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        .bd:empty {
+            display: none
+        }
+
+        .wl {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: none;
+            border: 0;
+            font-size: 1.4rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            color: var(--ink)
+        }
+
+        .wl[aria-pressed=true] {
+            color: var(--clay)
+        }
+
+        .split {
+            display: grid;
+            gap: var(--s5);
+            grid-template-columns: 1fr 1fr;
+            align-items: center
+        }
+
+        @media(max-width:820px) {
+            .split {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .ban {
+            position: relative;
+            min-height: 380px;
+            display: grid;
+            align-items: end;
+            padding: 28px;
+            color: #fff;
+            background: #333 center/cover;
+            overflow: hidden
+        }
+
+        .ban::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 20%, #000a)
+        }
+
+        .ban>* {
+            position: relative
+        }
+
+        .ban h2 {
+            margin: 0 0 8px
+        }
+
+        .panel {
+            background: var(--stone);
+            padding: var(--s4)
+        }
+
+        .cols {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+        }
+
+        .slider {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px
+        }
+
+        .slider>* {
+            flex: 0 0 min(360px, 86%);
+            scroll-snap-align: start
+        }
+
+        .stars {
+            color: var(--clay);
+            letter-spacing: 2px
+        }
+
+        .ig {
+            display: grid;
+            gap: 8px;
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        @media(min-width:760px) {
+            .ig {
+                grid-template-columns: repeat(6, 1fr)
+            }
+        }
+
+        .ig a {
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: var(--stone)
+        }
+
+        .ig img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-size: var(--t-sm);
+            letter-spacing: .06em;
+            color: var(--taupe)
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: var(--ink);
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 12px;
+            width: 100%;
+            min-height: 48px;
+            border-radius: 0
+        }
+
+        textarea {
+            min-height: 110px
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--ink)
+        }
+
+        [aria-invalid=true] {
+            border-color: var(--bad)
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: var(--t-sm);
+            min-height: 1.1em
+        }
+
+        .fg {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .shop {
+            display: grid;
+            gap: var(--s4);
+            grid-template-columns: 260px 1fr
+        }
+
+        @media(max-width:900px) {
+            .shop {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .filters {
+            display: grid;
+            gap: 12px;
+            align-content: start
+        }
+
+        .det {
+            display: grid;
+            gap: var(--s5);
+            grid-template-columns: 1.1fr 1fr
+        }
+
+        @media(max-width:860px) {
+            .det {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .gm {
+            aspect-ratio: 4/5;
+            background: var(--stone);
+            overflow: hidden
+        }
+
+        .gm img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ths {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .th {
+            padding: 0;
+            border: 1px solid transparent;
+            background: var(--stone);
+            cursor: pointer;
+            aspect-ratio: 1;
+            overflow: hidden
+        }
+
+        .th img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .th[aria-current=true] {
+            border-color: var(--ink)
+        }
+
+        .opt {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .sz {
+            min-width: 52px;
+            min-height: 46px;
+            padding: 0 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+            cursor: pointer;
+            font: inherit
+        }
+
+        .sz[aria-pressed=true] {
+            background: var(--ink);
+            color: var(--ivory);
+            border-color: var(--ink)
+        }
+
+        .sw {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--ivory);
+            box-shadow: 0 0 0 1px var(--line);
+            cursor: pointer
+        }
+
+        .sw[aria-pressed=true] {
+            box-shadow: 0 0 0 2px var(--ink)
+        }
+
+        .qty {
+            display: inline-flex;
+            border: 1px solid var(--line);
+            background: #fff
+        }
+
+        .qty button {
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: none;
+            font-size: 1.2rem;
+            cursor: pointer
+        }
+
+        .qty span {
+            min-width: 36px;
+            text-align: center;
+            align-self: center
+        }
+
+        .ci {
+            display: grid;
+            grid-template-columns: 90px 1fr auto;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+            align-items: start
+        }
+
+        .ci img {
+            width: 90px;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            background: var(--stone)
+        }
+
+        .cart {
+            display: grid;
+            gap: var(--s5);
+            grid-template-columns: 1.6fr 1fr
+        }
+
+        @media(max-width:860px) {
+            .cart {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .sum p {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0
+        }
+
+        .sum .tot {
+            border-top: 1px solid var(--ink);
+            margin-top: 8px;
+            padding-top: 12px;
+            font-size: var(--t-lg)
+        }
+
+        .chk {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid var(--line);
+            background: #fff;
+            cursor: pointer;
+            color: var(--ink)
+        }
+
+        .chk input {
+            width: auto;
+            min-height: 0
+        }
+
+        .note {
+            border-left: 3px solid var(--clay);
+            background: var(--stone);
+            padding: 12px 16px;
+            font-size: var(--t-sm);
+            color: var(--taupe);
+            margin: 14px 0
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            background: var(--stone)
+        }
+
+        .badge.ok {
+            background: #dcebe2;
+            color: var(--ok)
+        }
+
+        .badge.bad {
+            background: #f0d9d4;
+            color: var(--bad)
+        }
+
+        .tl {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 14px
+        }
+
+        .tl li {
+            padding-left: 28px;
+            position: relative;
+            color: var(--taupe)
+        }
+
+        .tl li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--line);
+            background: var(--ivory)
+        }
+
+        .tl li.on {
+            color: var(--ink)
+        }
+
+        .tl li.on::before {
+            background: var(--ink);
+            border-color: var(--ink)
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0
+        }
+
+        summary {
+            cursor: pointer;
+            font: 500 1.2rem var(--fd)
+        }
+
+        details p {
+            color: var(--taupe);
+            margin-top: 8px
+        }
+
+        dialog {
+            border: 1px solid var(--ink);
+            background: var(--ivory);
+            color: var(--ink);
+            padding: 24px;
+            max-width: min(92vw, 520px)
+        }
+
+        dialog::backdrop {
+            background: #000a
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left
+        }
+
+        .tw {
+            overflow-x: auto
+        }
+
+        footer {
+            background: var(--ink);
+            color: #cfc6b8;
+            padding: var(--s6) 0 110px
+        }
+
+        footer a {
+            display: block;
+            padding: 3px 0
+        }
+
+        footer a:hover {
+            color: #fff
+        }
+
+        footer h3 {
+            color: #fff;
+            margin-bottom: 8px
+        }
+
+        .fcols {
+            display: grid;
+            gap: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))
+        }
+
+        .wa {
+            position: fixed;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 60;
+            background: #25d366;
+            color: #052e14;
+            font-weight: 500;
+            border-radius: 99px;
+            padding: 13px 18px;
+            box-shadow: 0 8px 28px #0006
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 92px;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--ivory);
+            padding: 11px 20px;
+            font-size: var(--t-sm);
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 70
+        }
+
+        #toast.show {
+            opacity: 1
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .8s, transform .8s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        .sk {
+            background: linear-gradient(90deg, var(--stone), #f3eee6, var(--stone));
+            background-size: 200% 100%;
+            animation: sh 1.4s infinite;
+            min-height: 260px
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -200% 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#app">Skip to content</a>
+    <div class="announce" role="note">Free delivery over ₦150,000 · Use code <b>VELORA10</b> for 10% off your first
+        order</div>
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="#/home" aria-label="VELORA home">VELORA</a>
+            <nav id="nav" aria-label="Main">
+                <ul>
+                    <li><a href="#/shop">Shop</a></li>
+                    <li><a href="#/women">Women</a></li>
+                    <li><a href="#/men">Men</a></li>
+                    <li><a href="#/kids">Kids</a></li>
+                    <li><a href="#/new">New</a></li>
+                    <li><a href="#/best">Best sellers</a></li>
+                    <li><a href="#/sale">Sale</a></li>
+                    <li><a href="#/about">About</a></li>
+                    <li><a href="#/contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="acts"><a class="ib hide-m" href="#/account">Account</a><a class="ib" href="#/wishlist"
+                    aria-label="Wishlist">♡ <span id="wc">0</span></a><a class="ib" href="#/cart"
+                    aria-label="Shopping bag">Bag (<span id="cc">0</span>)</a><button class="ib burger"
+                    aria-expanded="false" aria-controls="nav">Menu</button></div>
+        </div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer>
+        <div class="wrap">
+            <div class="fcols">
+                <div><a class="logo" href="#/home" style="color:#fff">VELORA</a>
+                    <p style="margin-top:10px">Contemporary fashion, thoughtfully made. Demo brand: edit details in the
+                        CFG object.</p>
+                </div>
+                <div>
+                    <h3>Shop</h3><a href="#/women">Women</a><a href="#/men">Men</a><a href="#/kids">Kids</a><a
+                        href="#/sale">Sale</a>
+                </div>
+                <div>
+                    <h3>Help</h3><a href="#/faq">FAQs</a><a href="#/shipping">Shipping &amp; returns</a><a
+                        href="#/orders">Track an order</a><a href="#/contact">Contact</a>
+                </div>
+                <div>
+                    <h3>Legal</h3><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms &amp; conditions</a><a
+                        href="#/about">About</a>
+                </div>
+                <div>
+                    <h3>Follow</h3><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a
+                        href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a
+                        href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a><a
+                        href="https://pinterest.com/" target="_blank" rel="noopener">Pinterest</a>
+                </div>
+            </div>
+            <p class="meta" style="margin-top:30px;color:#9d9488">© 2026 VELORA. Demonstration store: products, prices,
+                reviews and orders are illustrative. Photography: Unsplash contributors (Unsplash licence).</p>
+        </div>
+    </footer>
+    <a class="wa" id="waf" target="_blank" rel="noopener">WhatsApp</a>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="sg" aria-label="Size guide">
+        <h3>Size guide (cm)</h3>
+        <div class="tw">
+            <table>
+                <tr>
+                    <th>Size</th>
+                    <th>Bust</th>
+                    <th>Waist</th>
+                    <th>Hip</th>
+                </tr>
+                <tr>
+                    <td>XS</td>
+                    <td>80–83</td>
+                    <td>62–65</td>
+                    <td>88–91</td>
+                </tr>
+                <tr>
+                    <td>S</td>
+                    <td>84–87</td>
+                    <td>66–69</td>
+                    <td>92–95</td>
+                </tr>
+                <tr>
+                    <td>M</td>
+                    <td>88–91</td>
+                    <td>70–73</td>
+                    <td>96–99</td>
+                </tr>
+                <tr>
+                    <td>L</td>
+                    <td>92–97</td>
+                    <td>74–79</td>
+                    <td>100–105</td>
+                </tr>
+                <tr>
+                    <td>XL</td>
+                    <td>98–103</td>
+                    <td>80–85</td>
+                    <td>106–111</td>
+                </tr>
+            </table>
+        </div>
+        <p class="meta">Illustrative chart. Measure over light clothing; size up for a relaxed fit.</p>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-close="sg">Close</button></div>
+    </dialog>
+    <dialog id="dp" aria-label="Demo payment">
+        <h3 id="dp-t"></h3>
+        <p class="note"><b>DEMO MODE.</b> No backend is connected, so this stands in for the hosted checkout page of
+            Paystack or Flutterwave. Nothing is charged and the result is <b>not</b> verified by a server.</p>
+        <p id="dp-a" class="pr"></p>
+        <div class="row" style="margin-top:14px"><button class="btn sm" data-dp="paid">Simulate success</button><button
+                class="btn line sm" data-dp="failed">Simulate failure</button><button class="btn line sm"
+                data-dp="cancelled">Cancel</button></div>
+    </dialog>
+
+    <script>
+        'use strict';
+        /* =========================================================
+           VELORA store: single-file frontend. Modules (in order):
+           1 Config · 2 Utils · 3 Catalogue · 4 State (cart, wishlist, auth, orders)
+           5 Pricing · 6 Payments · 7 Views · 8 Router · 9 Events
+           ========================================================= */
+        /* ---------- 1 Config ---------- */
+        const CFG = {
+            brand: 'VELORA', wa: '2349164230308', phone: '+234 916 423 0308', email: 'devinwithdaniel@gmail.com',
+            api: '',            // payment endpoint, e.g. '/.netlify/functions/pay'. Empty = DEMO payments (nothing is real)
+            freeShipFrom: 150000
+        };
+        /* ---------- 2 Utils ---------- */
+        const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
+        const fmt = n => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(n);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const wa = t => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`;
+        const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+        const go = h => location.hash === h ? route() : (location.hash = h);
+        const toast = m => { const t = q('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2400) };
+        const hash = async s => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('velora:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') } catch { return btoa(s) } };
+        /* ---------- 3 Catalogue ---------- */
+        const IM = { blk: '1574740919036-cc8b2e17103d', trn: '1724709972210-4beb408de580', brn: '1592677485123-78c112f3d28a', bei: '1543270122-2b8544b8a4de', drs: '1617477240223-9eea644f413d', blz: '1556157382-97eda2d62296', hod: '1552562739-152fee1f81f3', kid: '1457301608316-fc12b0d40dbc', sho: '1634671494478-18ae96453241', bag: '1732613842353-0fccc5b72d51' };
+        const img = (k, w = 600, h = Math.round(w * 1.25)) => { const [b, c] = k.split('|'); return `https://images.unsplash.com/photo-${IM[b]}?auto=format&fit=crop&q=70&w=${w}&h=${h}${c ? `&crop=${c}` : ''}` };
+        const CATS = ['Dresses', 'Shirts', 'Trousers', 'Jeans', 'Jackets', 'Hoodies', 'Shoes', 'Accessories', 'Kids'];
+        const P = [
+            ['noir-wool-coat', 'Noir Wool Coat', 'Jackets', 'women', 185000, 0, ['blk', 'blk|top', 'trn'], 'Noir:#151311,Camel:#b58b5e', 'XS,S,M,L,XL', 12, 4.8, 126, 'nbf', 'A structured double-faced wool coat with a clean shoulder and a relaxed, floor-skimming drape.'],
+            ['sable-trench', 'Sable Trench', 'Jackets', 'women', 165000, 195000, ['trn', 'trn|top', 'bei'], 'Sand:#c8b08f,Stone:#9d958a', 'XS,S,M,L', 8, 4.7, 94, 'b', 'A belted cotton-blend trench with storm flap, tonal buttons and a softly rounded collar.'],
+            ['cacao-wrap-coat', 'Cacao Wrap Coat', 'Jackets', 'women', 148000, 175000, ['brn', 'brn|top', 'blk'], 'Cacao:#6b4a3a', 'XS,S,M,L', 3, 4.6, 58, 'n', 'A wrap-front coat in brushed wool with deep pockets and a self-tie belt.'],
+            ['aria-floral-dress', 'Aria Floral Dress', 'Dresses', 'women', 98000, 0, ['drs', 'drs|top', 'drs|bottom'], 'Monochrome:#1b1a19', 'XS,S,M,L,XL', 15, 4.9, 203, 'nbf', 'A fluid midi dress in a graphic monochrome floral, cut on the bias for movement.'],
+            ['atelier-straight-jean', 'Atelier Straight Jean', 'Jeans', 'women', 72000, 85000, ['bei', 'bei|bottom', 'bei|top'], 'Indigo:#3d4f6b,Washed:#8da0b8', '26,28,30,32,34', 20, 4.5, 77, 'b', 'Rigid Japanese-style denim with a high rise, straight leg and lightly distressed finish.'],
+            ['tailored-oxford-shirt', 'Tailored Oxford Shirt', 'Shirts', 'men', 58000, 0, ['blz', 'blz|top', 'blz|bottom'], 'White:#f4f1ea,Sky:#a9c4dc', 'S,M,L,XL,XXL', 18, 4.6, 61, 'nf', 'A crisp long-staple cotton Oxford with a soft collar roll and a tailored, slightly tapered body.'],
+            ['studio-hoodie', 'Studio Hoodie', 'Hoodies', 'men', 64000, 78000, ['hod', 'hod|top', 'hod|bottom'], 'Slate:#6f7378,Ink:#1d1d1d', 'S,M,L,XL,XXL', 0, 4.7, 142, 'b', 'Heavyweight brushed-back fleece with a boxy cut, double-layer hood and ribbed cuffs.'],
+            ['court-sneaker', 'Court Leather Sneaker', 'Shoes', 'unisex', 89000, 0, ['sho', 'sho|top', 'sho|bottom'], 'White:#f4f1ea,Bone:#e0d6c3', '38,39,40,41,42,43,44', 25, 4.8, 188, 'nb', 'Minimal full-grain leather court sneaker with a cushioned insole and vulcanised sole.'],
+            ['leather-tote', 'Sable Leather Tote', 'Accessories', 'women', 125000, 150000, ['bag', 'bag|top', 'bag|bottom'], 'Tan:#8a5a3b', 'One size', 7, 4.7, 49, 'f', 'A structured vegetable-tanned leather tote with a suede-lined interior and zip pocket.'],
+            ['mini-puffer', 'Mini Puffer Jacket', 'Kids', 'kids', 42000, 0, ['kid', 'kid|top', 'kid|bottom'], 'Forest:#3e5a45,Orange:#d86a2a', '4-5Y,6-7Y,8-9Y,10-11Y', 14, 4.9, 66, 'nb', 'A lightweight water-resistant puffer with soft lining, elasticated cuffs and a grow-with-me fit.']
+        ].map(([id, name, cat, sex, price, old, imgs, col, sz, stock, rating, n, flags, desc]) => ({ id, name, cat, sex, price, old, imgs, colors: col.split(',').map(c => { const [a, b] = c.split(':'); return { n: a, h: b } }), sizes: sz.split(','), stock, rating, n, flags, desc }));
+        const REVS = [['Adaeze O.', 5, 'Beautiful fabric and fit. Arrived well packaged and exactly as pictured.', '12 Oct 2026'], ['Michael T.', 4, 'Great quality for the price. Sizing runs slightly generous.', '03 Oct 2026'], ['Ngozi B.', 5, 'Elegant, comfortable and I have already had several compliments.', '27 Sep 2026'], ['Sara K.', 5, 'Fast delivery to Abuja and lovely presentation.', '19 Sep 2026'], ['Tunde A.', 4, 'Solid construction. Would happily order again.', '08 Sep 2026'], ['Amara E.', 5, 'My new favourite piece. The finish feels premium.', '30 Aug 2026']];
+        const STATES = 'Abia,Adamawa,Akwa Ibom,Anambra,Bauchi,Bayelsa,Benue,Borno,Cross River,Delta,Ebonyi,Edo,Ekiti,Enugu,FCT Abuja,Gombe,Imo,Jigawa,Kaduna,Kano,Katsina,Kebbi,Kogi,Kwara,Lagos,Nasarawa,Niger,Ogun,Ondo,Osun,Oyo,Plateau,Rivers,Sokoto,Taraba,Yobe,Zamfara'.split(',');
+        const byId = id => P.find(p => p.id === id);
+        /* ---------- 4 State ---------- */
+        let cart = store.get('cart', []), wish = store.get('wish', []), coupon = store.get('coupon', ''), ship = store.get('ship', 'std'), session = store.get('session', null);
+        const save = () => { store.set('cart', cart); store.set('wish', wish); store.set('coupon', coupon); store.set('ship', ship); store.set('session', session) };
+        const inWl = id => wish.includes(id);
+        const cartAdd = (id, size, color, qty = 1) => { const p = byId(id), k = [id, size, color].join('|'), l = cart.find(x => x.k === k); if (l) l.qty = Math.min(l.qty + qty, 10); else cart.push({ k, id, size, color, qty: Math.min(qty, 10) }); save(); sync() };
+        const sync = () => { q('#cc').textContent = cart.reduce((a, l) => a + l.qty, 0); q('#wc').textContent = wish.length; qa('[data-wl]').forEach(b => { const on = inWl(b.dataset.wl); b.setAttribute('aria-pressed', on); b.textContent = on ? '♥' : '♡' }) };
+        const orders = () => store.get('orders', []), saveOrder = o => { const a = orders().filter(x => x.ref !== o.ref); a.unshift(o); store.set('orders', a.slice(0, 30)) };
+        /* ---------- 5 Pricing (DEMO logic: the server must recompute all of this for real orders) ---------- */
+        const COUPONS = { VELORA10: { t: 'pct', v: 10 }, WELCOME5000: { t: 'amt', v: 5000, min: 30000 }, FREESHIP: { t: 'ship' } };
+        const FEE = { std: [2500, 4500], exp: [6500, 9000], pick: [0, 0] }, ETA = { std: '3–5 business days', exp: '1–2 business days', pick: 'Ready in 24 hours' };
+        const calc = (state = 'Lagos') => {
+            const lines = cart.map(l => ({ ...l, p: byId(l.id) })).filter(l => l.p); const sub = lines.reduce((a, l) => a + l.p.price * l.qty, 0), c = COUPONS[coupon];
+            let disc = 0, freeShip = false; if (c) { if (c.t === 'pct') disc = Math.round(sub * c.v / 100); if (c.t === 'amt' && sub >= c.min) disc = c.v; if (c.t === 'ship') freeShip = true }
+            const free = (ship === 'std' && sub - disc >= CFG.freeShipFrom) || (freeShip && ship === 'std'); const fee = free || !sub ? 0 : FEE[ship][state === 'Lagos' ? 0 : 1];
+            return { lines, sub, disc, fee, total: sub - disc + fee }
+        };
+        /* ---------- 6 Payments (hosted checkout only: card data never touches this code) ---------- */
+        const PROV = { paystack: 'Paystack', flutterwave: 'Flutterwave' };
+        async function startPayment(o) {
+            saveOrder(o);
+            if (!CFG.api) { q('#dp-t').textContent = `${PROV[o.provider]} checkout (simulated)`; q('#dp-a').textContent = `Order ${o.ref} · ${fmt(o.total)}`; q('#dp').dataset.ref = o.ref; q('#dp').showModal(); return }
+            try {
+                const r = await fetch(CFG.api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider: o.provider, items: o.items.map(i => ({ id: i.id, qty: i.qty, size: i.size, color: i.color })), customer: o.customer, method: o.method, state: o.customer.state, coupon: o.coupon }) });
+                const d = await r.json(); if (!r.ok || !d.url) throw new Error(d.error || 'Could not start payment');
+                o.ref = d.reference; o.sig = d.sig; o.total = d.amount; saveOrder(o); location.href = d.url
+            }
+            catch (e) { q('#pay-err').textContent = e.message; q('#place').disabled = false }
+        }
+        const finish = (ref, status, verified) => { const o = orders().find(x => x.ref === ref); if (!o) return; o.status = status; o.verified = !!verified; o.demo = !CFG.api; saveOrder(o); if (status === 'paid') { cart = []; coupon = ''; save(); sync() } go('#/order/' + ref) };
+        async function handleReturn() { // runs when the provider sends the customer back to ?provider=...&reference=...
+            const u = new URLSearchParams(location.search), prov = u.get('provider'), ref = u.get('reference') || u.get('trxref') || u.get('tx_ref');
+            if (!prov || !ref) return false; history.replaceState(null, '', location.pathname);
+            const o = orders().find(x => x.ref === ref); if (!o) { go('#/orders'); return true }
+            if (u.get('status') === 'cancelled') { finish(ref, 'cancelled', false); return true }
+            try { const r = await fetch(`${CFG.api}?provider=${prov}&reference=${encodeURIComponent(ref)}&transaction_id=${u.get('transaction_id') || ''}&sig=${o.sig || ''}`), d = await r.json(); finish(ref, d.status || 'failed', d.status === 'paid') }
+            catch { finish(ref, 'failed', false) } return true
+        }
+        /* ---------- 7 Views ---------- */
+        const card = p => {
+            const d = p.old ? Math.round((1 - p.price / p.old) * 100) : 0, b = !p.stock ? 'Sold out' : d ? `-${d}%` : p.flags.includes('n') ? 'New' : '';
+            return `<article class="pc"><div class="pi"><a href="#/product/${p.id}" aria-label="${esc(p.name)}"><img src="${img(p.imgs[0])}" alt="${esc(p.name)}, ${esc(p.cat)}" loading="lazy" width="600" height="750"><img class="alt" src="${img(p.imgs[1])}" alt="" loading="lazy" width="600" height="750"></a><span class="bd">${b}</span><button class="wl" data-wl="${p.id}" aria-label="Save ${esc(p.name)} to wishlist" aria-pressed="${inWl(p.id)}">♡</button></div><h3><a href="#/product/${p.id}">${p.name}</a></h3><p class="pr">${fmt(p.price)}${p.old ? `<s>${fmt(p.old)}</s>` : ''}</p></article>`
+        };
+        const stars = n => `<span class="stars" role="img" aria-label="${n} out of 5">${'★'.repeat(Math.round(n))}${'☆'.repeat(5 - Math.round(n))}</span>`;
+        const revCard = r => `<figure class="panel"><p>${stars(r[1])}</p><blockquote style="margin:10px 0">“${r[2]}”</blockquote><figcaption class="meta">${r[0]} · ${r[3]} · demo review</figcaption></figure>`;
+        const slider = () => `<div class="slider" id="sl" tabindex="0" role="region" aria-label="Customer reviews">${REVS.map(revCard).join('')}</div><div class="row" style="margin-top:10px"><button class="btn line sm" data-sl="-1" aria-label="Previous">←</button><button class="btn line sm" data-sl="1" aria-label="Next">→</button></div>`;
+        const hd = (e, t, l) => `<div class="row" style="justify-content:space-between;align-items:end;margin-bottom:var(--s4)"><div><p class="eyebrow">${e}</p><h2 style="margin:0">${t}</h2></div>${l ? `<a class="btn line sm" href="${l}">View all</a>` : ''}</div>`;
+        const sel = (id, l, o, any, f) => `<label>${l}<select id="${id}"><option value="">${any}</option>${o.map(x => `<option value="${x}">${f ? f(x) : x}</option>`).join('')}</select></label>`;
+        const fld = (l, n, t = 'text', x = 'required', e = 'Please complete this field') => `<label>${l}<input name="${n}" id="f-${n}" type="${t}" ${x} data-err="${e}"><span class="err" role="alert"></span></label>`;
+        const nf = () => ({ t: 'Not found', h: '<div class="pg wrap"><h1>Page not found</h1><div class="cta"><a class="btn" href="#/home">Back home</a></div></div>' });
+        const home = () => ({
+            t: 'Contemporary Fashion', h: `
+<section><div class="wrap hero-g"><div><p class="eyebrow">Autumn / Winter 2026</p><h1>Quiet luxury,<br><em>made to be lived in.</em></h1><p class="lead" style="margin-top:var(--s3)">Considered coats, dresses, denim and essentials in a palette of stone, ink and clay. Designed in small runs, delivered across Nigeria.</p><div class="cta"><a class="btn" href="#/shop">Shop now</a><a class="btn line" href="#/new">Discover the collection</a></div></div>
+<a class="hero-i" href="#/product/sable-trench"><img src="${img('trn', 1000, 1250)}" alt="Model wearing the Sable Trench in sand" width="1000" height="1250" fetchpriority="high"></a></div></section>
+<section class="wrap rv">${hd('Categories', 'Shop by category')}<div class="tiles">${[['Women', 'blk', '#/women'], ['Men', 'hod', '#/men'], ['Kids', 'kid', '#/kids'], ['Shoes', 'sho', '#/shop?cat=Shoes'], ['Accessories', 'bag', '#/shop?cat=Accessories']].map(c => `<a class="tile" href="${c[2]}"><img src="${img(c[1], 500, 660)}" alt="" loading="lazy" width="500" height="660"><span>${c[0]}</span></a>`).join('')}</div></section>
+<section class="wrap rv">${hd('Just landed', 'New arrivals', '#/new')}<div class="grid c4">${P.filter(p => p.flags.includes('n')).slice(0, 4).map(card).join('')}</div></section>
+<section class="wrap rv"><div class="cols"><a class="ban" style="background-image:url('${img('drs', 900, 700)}')" href="#/sale"><div><p class="eyebrow" style="color:#fff">Limited time</p><h2>The Edit: up to 20% off</h2><span class="btn" style="background:#fff;color:#141210">Shop sale</span></div></a><a class="ban" style="background-image:url('${img('brn', 900, 700)}')" href="#/women"><div><p class="eyebrow" style="color:#fff">Seasonal collection</p><h2>The Cacao Edit</h2><span class="btn" style="background:#fff;color:#141210">Explore</span></div></a></div></section>
+<section class="wrap rv">${hd('Most loved', 'Best sellers', '#/best')}<div class="grid c4">${P.filter(p => p.flags.includes('b')).slice(0, 4).map(card).join('')}</div></section>
+<section class="wrap rv"><div class="split"><div><p class="eyebrow">Our story</p><h2>Clothing that earns its place in your wardrobe</h2><p class="lead">VELORA began with a simple idea: fewer, better pieces. We work with trusted mills and small ateliers, cut generously and finish carefully, so every garment looks as good in year three as it does on day one.</p><div class="cta"><a class="btn line" href="#/about">Read our story</a></div></div><div class="hero-i"><img src="${img('bei', 800, 1000)}" alt="Model in a camel coat and straight jeans walking down a street" loading="lazy" width="800" height="1000"></div></div></section>
+<section class="wrap rv">${hd('Editor’s picks', 'Featured products')}<div class="grid c4">${P.filter(p => p.flags.includes('f')).slice(0, 4).map(card).join('')}</div></section>
+<section class="wrap rv">${hd('Why VELORA', 'Why shop with us')}<div class="cols">${[['Secure payment', 'Pay through Paystack or Flutterwave. We never see your card details.'], ['Nationwide delivery', 'Lagos in 1–2 days, all 36 states in 3–5 days.'], ['Easy returns', 'Free 7-day returns on unworn items.'], ['Real support', 'Chat with us on WhatsApp, 9am–6pm.']].map(x => `<div class="panel"><h3>${x[0]}</h3><p class="lead">${x[1]}</p></div>`).join('')}</div></section>
+<section class="wrap rv">${hd('Testimonials', 'Loved by our customers')}<p class="meta" style="margin:-12px 0 16px">Illustrative demo reviews, not verified customer feedback.</p>${slider()}</section>
+<section class="wrap rv">${hd('@velora', 'Instagram shopping')}<div class="ig">${['blk|top', 'hod', 'kid|top', 'sho|bottom', 'bag', 'drs|top'].map(k => `<a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="${img(k, 400, 400)}" alt="" loading="lazy" width="400" height="400"></a>`).join('')}</div></section>
+<section class="wrap rv"><div class="panel" style="padding:var(--s5);text-align:center"><p class="eyebrow">Newsletter</p><h2>Join the list</h2><p class="lead" style="margin:0 auto var(--s3)">Early access to drops and 10% off your first order.</p><form data-form="news" class="row" style="justify-content:center" novalidate><label style="min-width:min(320px,100%)"><span class="meta">Email address</span><input type="email" name="email" id="f-nemail" required data-err="Enter a valid email" autocomplete="email"><span class="err" role="alert"></span></label><button class="btn" style="align-self:center">Subscribe</button></form></div></section>`});
+        /* Shop / collections */
+        const SC = { shop: ['Shop all', () => 1], women: ['Women’s collection', p => p.sex === 'women' || p.sex === 'unisex'], men: ['Men’s collection', p => p.sex === 'men' || p.sex === 'unisex'], kids: ['Kids’ collection', p => p.sex === 'kids'], new: ['New arrivals', p => p.flags.includes('n')], best: ['Best sellers', p => p.flags.includes('b')], sale: ['Sale & discounts', p => p.old] };
+        const F0 = { q: '', cat: '', price: '', size: '', color: '', avail: '', sort: 'pop', n: 8 }; let F = { ...F0 }, fscope = '';
+        const PB = { a: p => p < 60000, b: p => p >= 60000 && p < 100000, c: p => p >= 100000 && p < 150000, d: p => p >= 150000 };
+        const shopV = sc => ({
+            t: SC[sc][0], h: `<div class="pg wrap"><p class="eyebrow">VELORA</p><h1 style="font-size:var(--t-xl)">${SC[sc][0]}</h1>${sc === 'sale' ? '<p class="lead">Limited-time reductions on selected pieces while stock lasts.</p>' : ''}
+<div class="shop" style="margin-top:var(--s4)"><form class="filters" id="flt" role="search" onsubmit="return false"><label>Search<input type="search" id="s-q" placeholder="Search products"></label>${sel('s-cat', 'Category', CATS, 'All categories')}${sel('s-price', 'Price', ['a', 'b', 'c', 'd'], 'Any price', k => ({ a: 'Under ₦60,000', b: '₦60,000 – ₦100,000', c: '₦100,000 – ₦150,000', d: '₦150,000 and above' })[k])}${sel('s-size', 'Size', [...new Set(P.flatMap(p => p.sizes))], 'Any size')}${sel('s-color', 'Colour', [...new Set(P.flatMap(p => p.colors.map(c => c.n)))], 'Any colour')}${sel('s-avail', 'Availability', ['in'], 'All items', () => 'In stock only')}<label>Sort<select id="s-sort"><option value="pop">Popularity</option><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label><button type="button" class="btn line" id="clr">Clear all filters</button></form>
+<div><p id="cnt" class="meta" aria-live="polite"></p><div class="grid" id="grid" style="margin-top:12px"></div><div id="none" class="panel" hidden><h3>No products found</h3><p class="lead">Try a different search or clear the filters.</p></div><div class="c" style="text-align:center;margin-top:var(--s4)"><button class="btn line" id="more">Load more</button></div></div></div></div>`,
+            i() {
+                const K = ['q', 'cat', 'price', 'size', 'color', 'avail', 'sort']; const put = () => K.forEach(k => q('#s-' + k).value = F[k]);
+                const draw = () => {
+                    const f = F, base = SC[sc][1]; let r = P.filter(p => base(p) && (!f.q || p.name.toLowerCase().includes(f.q.toLowerCase())) && (!f.cat || p.cat === f.cat) && (!f.price || PB[f.price](p.price)) && (!f.size || p.sizes.includes(f.size)) && (!f.color || p.colors.some(c => c.n === f.color)) && (!f.avail || p.stock > 0));
+                    r.sort((a, b) => f.sort === 'lo' ? a.price - b.price : f.sort === 'hi' ? b.price - a.price : f.sort === 'new' ? (b.flags.includes('n') - a.flags.includes('n')) : b.n - a.n);
+                    q('#grid').innerHTML = r.slice(0, f.n).map(card).join(''); q('#cnt').textContent = `${r.length} product${r.length === 1 ? '' : 's'}`; q('#none').hidden = r.length > 0; q('#more').hidden = r.length <= f.n; sync()
+                };
+                if (fscope !== sc) { F = { ...F0, ...(shopQ() || {}) }; fscope = sc } put(); draw();
+                q('#flt').addEventListener('input', () => { K.forEach(k => F[k] = q('#s-' + k).value); F.n = 8; draw() }); q('#clr').onclick = () => { F = { ...F0 }; put(); draw() }; q('#more').onclick = () => { F.n += 8; draw() }
+            }
+        });
+        const shopQ = () => { const s = location.hash.split('?')[1]; if (!s) return null; const u = new URLSearchParams(s); const o = {}; if (u.get('cat')) o.cat = u.get('cat'); if (u.get('q')) o.q = u.get('q'); return o };
+        /* Product */
+        const prod = id => {
+            const p = byId(id); if (!p) return nf(); const d = p.old ? Math.round((1 - p.price / p.old) * 100) : 0, rel = P.filter(x => x.id !== p.id && (x.cat === p.cat || x.sex === p.sex)).slice(0, 4), rv = [0, 1, 2].map(i => REVS[(P.indexOf(p) + i) % REVS.length]);
+            return {
+                t: p.name, h: `<div class="pg wrap"><a class="lead" href="#/shop">← Back to shop</a><div class="det" style="margin-top:var(--s3)"><div><div class="gm"><img id="gm" src="${img(p.imgs[0], 900, 1125)}" alt="${esc(p.name)} main photograph" width="900" height="1125" fetchpriority="high"></div><div class="ths">${p.imgs.map((k, i) => `<button class="th" data-th="${i}" aria-label="View photo ${i + 1}" aria-current="${i === 0}"><img src="${img(k, 200, 200)}" alt="" loading="lazy" width="200" height="200"></button>`).join('')}</div></div>
+<div id="pp" data-id="${p.id}"><p class="eyebrow">${p.cat}</p><h1 style="font-size:var(--t-xl)">${p.name}</h1><p class="pr" style="font-size:1.3rem;margin:8px 0">${fmt(p.price)}${p.old ? `<s>${fmt(p.old)}</s> <span class="badge bad">-${d}%</span>` : ''}</p><p>${stars(p.rating)} <span class="meta">${p.rating} (${p.n} demo reviews)</span></p><p class="lead" style="margin:12px 0">${p.desc}</p>
+<p class="meta">${p.stock > 5 ? '<b style="color:var(--ok)">In stock</b>' : p.stock ? `<b style="color:var(--clay)">Only ${p.stock} left</b>` : '<b style="color:var(--bad)">Sold out</b>'}</p>
+<fieldset style="border:0;padding:0;margin:16px 0" id="g-c"><legend class="meta">Colour: <b id="cn">select</b></legend><div class="opt" style="margin-top:8px">${p.colors.map(c => `<button type="button" class="sw" data-color="${esc(c.n)}" style="background:${c.h}" aria-label="${esc(c.n)}" aria-pressed="false"></button>`).join('')}</div></fieldset>
+<fieldset style="border:0;padding:0;margin:16px 0" id="g-s"><legend class="meta">Size <button type="button" class="ib" style="padding:0;text-decoration:underline" data-open="sg">Size guide</button></legend><div class="opt" style="margin-top:8px">${p.sizes.map(s => `<button type="button" class="sz" data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div></fieldset>
+<p class="err" id="sel-err" role="alert"></p>
+<div class="row" style="margin:12px 0"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><span id="qv" aria-live="polite">1</span><button type="button" data-q="1" aria-label="Increase quantity">+</button></div></div>
+<div class="row"><button class="btn" data-add="1" ${p.stock ? '' : 'disabled'}>Add to cart</button><button class="btn line" data-buy="1" ${p.stock ? '' : 'disabled'}>Buy now</button><button class="btn line" data-wl="${p.id}" aria-pressed="${inWl(p.id)}">♡</button></div>
+<div style="margin-top:var(--s4)"><details><summary>Shipping information</summary><p>Standard delivery ₦2,500 in Lagos, ₦4,500 elsewhere (3–5 days). Free over ${fmt(CFG.freeShipFrom)}.</p></details><details><summary>Return policy</summary><p>Free returns within 7 days on unworn items with tags. See <a href="#/shipping" style="text-decoration:underline">Shipping &amp; returns</a>.</p></details></div></div></div>
+<section style="padding-bottom:0"><h2>Reviews</h2><p class="meta">Illustrative demo reviews, not verified customers.</p><div class="row" style="margin:10px 0"><span style="font:500 3rem var(--fd)">${p.rating}</span>${stars(p.rating)}<span class="meta">based on ${p.n} ratings</span></div><div class="cols">${rv.map(revCard).join('')}</div></section>
+<section style="padding-bottom:0"><h2>You may also like</h2><div class="grid c4">${rel.map(card).join('')}</div></section></div>`,
+                i() {
+                    let size = '', color = '', qty = 1; const err = q('#sel-err'), sync2 = () => { qa('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size)); qa('[data-color]').forEach(b => b.setAttribute('aria-pressed', b.dataset.color === color)); q('#cn').textContent = color || 'select' };
+                    pdata = () => { if (p.sizes.length > 1 && !size || !color) { err.textContent = `Please select ${!color && !size ? 'a colour and size' : !color ? 'a colour' : 'a size'} first.`; q('#g-s').setAttribute('aria-invalid', !size); return null } err.textContent = ''; return { id: p.id, size: size || p.sizes[0], color, qty } };
+                    pset = (k, v) => { if (k === 'size') size = v; if (k === 'color') color = v; if (k === 'qty') qty = Math.max(1, Math.min(10, qty + v)); q('#qv').textContent = qty; sync2() };
+                    const s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ldp'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: img(p.imgs[0], 900, 1125), description: p.desc, category: p.cat, brand: { '@type': 'Brand', name: 'VELORA' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.n }, offers: { '@type': 'Offer', priceCurrency: 'NGN', price: p.price, availability: p.stock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' } }); document.head.append(s)
+                }
+            }
+        };
+        let pdata = () => null, pset = () => { };
+        /* Cart */
+        const cartV = () => {
+            const c = calc(); return {
+                t: 'Shopping cart', h: `<div class="pg wrap"><h1 style="font-size:var(--t-xl)">Shopping cart</h1>${!c.lines.length ? `<div class="panel" style="margin-top:var(--s4)"><h3>Your bag is empty</h3><p class="lead">Discover something you will love.</p><div class="cta"><a class="btn" href="#/shop">Continue shopping</a></div></div>` : `<div class="cart" style="margin-top:var(--s4)"><div>${c.lines.map(l => `<div class="ci"><a href="#/product/${l.id}"><img src="${img(l.p.imgs[0], 180, 225)}" alt="${esc(l.p.name)}" width="90" height="112"></a><div><h3><a href="#/product/${l.id}">${l.p.name}</a></h3><p class="meta">${esc(l.color)} · ${esc(l.size)} · ${fmt(l.p.price)}</p><div class="row" style="margin-top:8px"><div class="qty"><button data-cq="${l.k}|-1" aria-label="Decrease quantity">−</button><span>${l.qty}</span><button data-cq="${l.k}|1" aria-label="Increase quantity">+</button></div><button class="ib" data-rm="${l.k}" style="text-decoration:underline">Remove</button></div></div><b>${fmt(l.p.price * l.qty)}</b></div>`).join('')}</div>
+<aside class="panel sum">${sumH(c)}<form data-form="coupon" class="row" style="margin:12px 0" novalidate><label style="flex:1">Coupon code<input id="f-coupon" name="code" value="${esc(coupon)}" autocomplete="off"></label><button class="btn line sm" style="align-self:end">Apply</button></form><p class="note">Demo coupons: VELORA10, WELCOME5000 (over ₦30,000), FREESHIP. Real stores must validate coupons on the server.</p><a class="btn" style="width:100%" href="#/checkout">Checkout</a></aside></div>`}</div>`
+            }
+        };
+        const sumH = (c, short) => `<p><span>Subtotal</span><span>${fmt(c.sub)}</span></p>${c.disc ? `<p><span>Discount (${esc(coupon)})</span><span>−${fmt(c.disc)}</span></p>` : ''}<p><span>Delivery</span><span>${c.fee ? fmt(c.fee) : (short ? 'Free' : 'Free / calculated at checkout')}</span></p><p class="tot"><b>Total</b><b>${fmt(c.total)}</b></p>`;
+        /* Checkout */
+        const chk = () => {
+            if (!cart.length) return cartV(); const c = calc(); return {
+                t: 'Checkout', h: `<div class="pg wrap"><h1 style="font-size:var(--t-xl)">Checkout</h1><form data-form="checkout" novalidate class="cart" style="margin-top:var(--s4)"><div style="display:grid;gap:var(--s4)">
+<div><h3>Customer information</h3><div class="fg" style="margin-top:10px">${fld('Full name', 'name', 'text', 'required autocomplete="name"')}${fld('Email', 'email', 'email', 'required autocomplete="email"', 'Enter a valid email')}${fld('Phone (e.g. 09164230308)', 'phone', 'tel', 'required autocomplete="tel" data-v="ngphone"', 'Enter a valid Nigerian phone number')}</div></div>
+<div><h3>Delivery address</h3><div class="fg" style="margin-top:10px"><label>Country<select name="country" id="f-country"><option>Nigeria</option></select></label><label>State<select name="state" id="f-state" required data-err="Choose your state"><option value="">Select state…</option>${STATES.map(s => `<option ${s === 'Lagos' ? 'selected' : ''}>${s}</option>`).join('')}</select><span class="err" role="alert"></span></label>${fld('City / LGA', 'city', 'text', 'required autocomplete="address-level2"')}${fld('Full delivery address', 'address', 'text', 'required minlength="8" autocomplete="street-address"', 'Enter your full street address')}${fld('Postal code (optional)', 'postal', 'text', 'pattern="[0-9]{6}" autocomplete="postal-code"', 'Postal codes have 6 digits')}</div></div>
+<div><h3>Delivery method</h3><div style="display:grid;gap:8px;margin-top:10px">${[['std', 'Standard', ETA.std], ['exp', 'Express', ETA.exp], ['pick', 'Store pickup', ETA.pick]].map(m => `<label class="chk"><input type="radio" name="method" value="${m[0]}" ${ship === m[0] ? 'checked' : ''}><span>${m[1]} · <span class="meta">${m[2]}</span></span></label>`).join('')}</div></div>
+<div><h3>Payment method</h3><div style="display:grid;gap:8px;margin-top:10px"><label class="chk"><input type="radio" name="provider" value="paystack" checked><span>Paystack <span class="meta">(cards, bank, USSD, transfer)</span></span></label><label class="chk"><input type="radio" name="provider" value="flutterwave"><span>Flutterwave <span class="meta">(cards, bank, mobile money)</span></span></label></div><p class="note">You will be redirected to the provider’s secure page. VELORA never sees or stores your card details. ${CFG.api ? '' : '<b>Demo mode:</b> payment is simulated.'}</p></div></div>
+<aside class="panel sum"><h3>Order summary</h3>${c.lines.map(l => `<div class="row" style="margin:10px 0;flex-wrap:nowrap"><img src="${img(l.p.imgs[0], 120, 150)}" alt="" width="52" height="65" style="width:52px;object-fit:cover"><span style="flex:1;font-size:var(--t-sm)">${l.p.name}<br><span class="meta">${esc(l.color)} · ${esc(l.size)} · ×${l.qty}</span></span><span>${fmt(l.p.price * l.qty)}</span></div>`).join('')}<div id="sm">${sumH(c, 1)}</div><p class="err" id="pay-err" role="alert"></p><button class="btn" id="place" style="width:100%">Place order &amp; pay</button></aside></form></div>`,
+                i() { const upd = () => { ship = q('[name=method]:checked').value; save(); q('#sm').innerHTML = sumH(calc(q('#f-state').value), 1) }; q('[data-form=checkout]').addEventListener('change', upd); upd() }
+            }
+        };
+        /* Orders */
+        const STEPS = ['Order placed', 'Payment confirmed', 'Packed', 'Shipped', 'Delivered'];
+        const pay = o => ({ paid: o.verified ? ['ok', 'Paid (verified by server)'] : ['ok', 'Paid (DEMO, not verified)'], failed: ['bad', 'Payment failed'], cancelled: ['bad', 'Payment cancelled'], pending: ['', 'Awaiting payment'] })[o.status] || ['', o.status];
+        const ordersV = () => {
+            const a = orders(); return {
+                t: 'My orders', h: `<div class="pg wrap"><h1 style="font-size:var(--t-xl)">My orders</h1><p class="note">Orders below are stored in <b>this browser only</b> (demo). Real orders live in a server database tied to a secure account.</p>
+<form data-form="track" class="row" novalidate style="margin:var(--s3) 0"><label style="min-width:min(300px,100%)">Track an order<input id="f-ref" name="ref" placeholder="Order reference e.g. VEL-ABC123" required data-err="Enter an order reference"><span class="err" role="alert"></span></label><button class="btn line" style="align-self:center">Track</button></form>
+${a.length ? a.map(o => { const b = pay(o); return `<a class="panel" href="#/order/${o.ref}" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap"><span><b>${esc(o.ref)}</b><br><span class="meta">${esc(o.date)} · ${o.items.length} item(s)</span></span><span><span class="badge ${b[0]}">${b[1]}</span><br><b>${fmt(o.total)}</b></span></a>` }).join('') : '<div class="panel"><h3>No orders yet</h3><div class="cta"><a class="btn" href="#/shop">Start shopping</a></div></div>'}</div>`
+            }
+        };
+        const orderV = ref => {
+            const o = orders().find(x => x.ref === ref); if (!o) return { t: 'Order', h: `<div class="pg wrap"><h1 style="font-size:var(--t-xl)">Order not found</h1><p class="lead">We could not find ${esc(ref)} in this browser.</p><div class="cta"><a class="btn" href="#/orders">My orders</a></div></div>` };
+            const b = pay(o), step = o.status === 'paid' ? 1 : 0, msg = { paid: o.verified ? 'Thank you! Your payment was verified.' : 'DEMO: this payment was simulated and not verified by a server.', failed: 'Your payment did not go through. You have not been charged. You can try again.', cancelled: 'You cancelled the payment. Your bag is still saved.', pending: 'We are waiting for payment confirmation.' }[o.status];
+            return {
+                t: 'Order ' + o.ref, h: `<div class="pg wrap" style="max-width:860px"><p class="eyebrow">Order confirmation</p><h1 style="font-size:var(--t-xl)">${esc(o.ref)}</h1><p><span class="badge ${b[0]}">${b[1]}</span></p><p class="note">${msg}</p>
+<div class="cols" style="margin:var(--s4) 0"><div class="panel"><h3>Delivery</h3><p class="lead">${esc(o.customer.name)}<br>${esc(o.customer.address)}, ${esc(o.customer.city)}, ${esc(o.customer.state)}<br>${esc(o.customer.phone)}<br>${esc(({ std: 'Standard', exp: 'Express', pick: 'Store pickup' })[o.method])} · ${ETA[o.method]}</p></div><div class="panel sum"><h3>Summary</h3><p><span>Subtotal</span><span>${fmt(o.sub)}</span></p>${o.disc ? `<p><span>Discount</span><span>−${fmt(o.disc)}</span></p>` : ''}<p><span>Delivery</span><span>${fmt(o.fee)}</span></p><p class="tot"><b>Total</b><b>${fmt(o.total)}</b></p></div></div>
+${o.items.map(l => `<div class="ci"><img src="${img(byId(l.id).imgs[0], 180, 225)}" alt="" width="90" height="112"><div><h3>${byId(l.id).name}</h3><p class="meta">${esc(l.color)} · ${esc(l.size)} · ×${l.qty}</p></div><b>${fmt(byId(l.id).price * l.qty)}</b></div>`).join('')}
+<h2 style="margin-top:var(--s5)">Order tracking</h2><ol class="tl">${STEPS.map((s, i) => `<li class="${i <= step && o.status === 'paid' || i === 0 ? 'on' : ''}">${s}</li>`).join('')}</ol><p class="meta" style="margin-top:8px">Tracking is a demo interface. A real store updates these steps from the server.</p>
+<div class="cta">${o.status === 'failed' || o.status === 'cancelled' ? '<a class="btn" href="#/checkout">Try again</a>' : ''}<a class="btn line" href="#/orders">All orders</a><a class="btn line" target="_blank" rel="noopener" href="${wa('Hello VELORA, enquiry about order ' + o.ref)}">WhatsApp enquiry</a></div></div>`
+            }
+        };
+        /* Wishlist, auth, account */
+        const wishV = () => ({ t: 'Wishlist', h: `<div class="pg wrap"><h1 style="font-size:var(--t-xl)">Wishlist</h1>${wish.length ? `<div class="grid c4" style="margin-top:var(--s4)">${wish.map(byId).filter(Boolean).map(p => `<div>${card(p)}<button class="btn line sm" style="width:100%;margin-top:8px" data-mv="${p.id}">Move to bag</button></div>`).join('')}</div>` : '<div class="panel" style="margin-top:var(--s4)"><h3>Nothing saved yet</h3><p class="lead">Tap the heart on any product to save it here.</p><div class="cta"><a class="btn" href="#/shop">Browse products</a></div></div>'}</div>` });
+        const authV = reg => ({ t: reg ? 'Create account' : 'Sign in', h: `<div class="pg wrap" style="max-width:520px"><h1 style="font-size:var(--t-xl)">${reg ? 'Create your account' : 'Sign in'}</h1><p class="note"><b>Demo accounts</b> are stored in this browser only. Production login needs a backend (hashed passwords, sessions, rate limiting, email verification). Do not use a real password here.</p><form data-form="${reg ? 'register' : 'login'}" novalidate style="display:grid;gap:14px">${reg ? fld('Full name', 'name', 'text', 'required autocomplete="name"') : ''}${fld('Email', 'email', 'email', 'required autocomplete="email"', 'Enter a valid email')}${reg ? fld('Phone', 'phone', 'tel', 'required data-v="ngphone"', 'Enter a valid Nigerian phone number') : ''}${fld('Password', 'password', 'password', `required minlength="8" autocomplete="${reg ? 'new' : 'current'}-password"`, 'At least 8 characters')}${reg ? fld('Confirm password', 'confirm', 'password', 'required minlength="8"', 'Passwords must match') : ''}<p class="err" id="auth-err" role="alert"></p><button class="btn">${reg ? 'Create account' : 'Sign in'}</button></form><p class="meta" style="margin-top:14px">${reg ? 'Already registered? <a style="text-decoration:underline" href="#/login">Sign in</a>' : 'New here? <a style="text-decoration:underline" href="#/register">Create an account</a>'}</p></div>` });
+        const account = () => {
+            if (!session) return authV(false); const u = store.get('users', []).find(x => x.email === session.email) || session, ad = store.get('addr', []);
+            return {
+                t: 'My account', h: `<div class="pg wrap"><h1 style="font-size:var(--t-xl)">My account</h1><p class="note">Demo account stored in this browser. Real accounts require server-side authentication.</p><div class="cols"><div class="panel"><h3>Profile</h3><p class="lead">${esc(u.name)}<br>${esc(u.email)}<br>${esc(u.phone || '')}</p><div class="row" style="margin-top:12px"><a class="btn line sm" href="#/orders">My orders</a><a class="btn line sm" href="#/wishlist">Wishlist</a><button class="btn sm" data-logout="1">Log out</button></div></div>
+<div class="panel"><h3>Saved addresses</h3>${ad.length ? ad.map((a, i) => `<p class="lead">${esc(a)} <button class="ib" data-deladdr="${i}" style="text-decoration:underline">Remove</button></p>`).join('') : '<p class="meta">No saved addresses.</p>'}<form data-form="addr" class="row" novalidate style="margin-top:10px"><label style="flex:1">New address<input name="a" id="f-a" required minlength="8" data-err="Enter a full address"><span class="err" role="alert"></span></label><button class="btn line sm" style="align-self:center">Add</button></form></div>
+<div class="panel"><h3>Settings</h3><label class="chk" style="margin-top:8px"><input type="checkbox" id="nl" ${store.get('nl', false) ? 'checked' : ''}><span>Email me about new arrivals</span></label></div></div></div>`
+            }
+        };
+        /* Static pages */
+        const FAQ = [['How long does delivery take?', 'Lagos orders arrive in 1–3 business days and other states in 3–5 business days.'], ['Can I return an item?', 'Yes. Unworn items with tags can be returned within 7 days.'], ['Which payment methods are accepted?', 'Cards, bank transfer and USSD via Paystack or Flutterwave.'], ['How do I choose my size?', 'Use the size guide on each product page, or message us on WhatsApp.'], ['Do you ship internationally?', 'Not yet. Contact us for special requests.']];
+        const txt = (t, e, b) => ({ t, h: `<div class="pg wrap" style="max-width:820px"><p class="eyebrow">${e}</p><h1 style="font-size:var(--t-xl)">${t}</h1><p class="note">Template content for demonstration. Have a qualified professional review before publishing.</p>${b}</div>` });
+        const about = () => txt('About VELORA', 'Our story', `<p class="lead" style="margin-bottom:14px">VELORA is a contemporary fashion house built on fewer, better pieces. We design in small runs, work with trusted mills and ateliers, and cut generously so garments last.</p><div class="cols"><div class="panel"><h3>Craft</h3><p class="lead">Natural fibres and careful finishing.</p></div><div class="panel"><h3>Fair pricing</h3><p class="lead">Premium quality without inflated mark-ups.</p></div><div class="panel"><h3>Local</h3><p class="lead">Delivered across Nigeria with care.</p></div></div>`);
+        const contact = () => txt('Contact us', 'Get in touch', `<div class="cols"><div class="panel"><h3>Customer care</h3><p class="lead">Mon–Sat 9am–6pm<br>${CFG.phone}<br>${CFG.email}</p><div class="row" style="margin-top:10px"><a class="btn sm" target="_blank" rel="noopener" href="${wa('Hello VELORA, I need help with my order.')}">WhatsApp support</a><a class="btn line sm" href="mailto:${CFG.email}">Email</a></div></div><form class="panel" data-form="contact" novalidate style="display:grid;gap:12px">${fld('Name', 'name', 'text', 'required autocomplete="name"')}${fld('Email', 'email', 'email', 'required autocomplete="email"', 'Enter a valid email')}<label>Message<textarea name="msg" required data-err="Please write a message"></textarea><span class="err" role="alert"></span></label><button class="btn">Send message</button></form></div><div class="panel ok" id="ok" hidden role="status" tabindex="-1" style="margin-top:14px"></div>`);
+        const PG = {
+            faq: () => txt('FAQs', 'Help', FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')),
+            shipping: () => txt('Shipping & returns', 'Delivery', `<h3>Delivery options</h3><div class="tw"><table><tr><th>Method</th><th>Lagos</th><th>Other states</th><th>Estimate</th></tr><tr><td>Standard</td><td>₦2,500</td><td>₦4,500</td><td>3–5 days</td></tr><tr><td>Express</td><td>₦6,500</td><td>₦9,000</td><td>1–2 days</td></tr><tr><td>Store pickup</td><td>Free</td><td>n/a</td><td>24 hours</td></tr></table></div><p class="lead" style="margin:12px 0">Standard delivery is free on orders over ${fmt(CFG.freeShipFrom)}. Fees and times are illustrative.</p><h3>Returns</h3><p class="lead">Return unworn items with tags within 7 days of delivery. Refunds go to the original payment method after inspection.</p>`),
+            privacy: () => txt('Privacy policy', 'Legal', '<p class="lead">We collect only what is needed to process orders: name, email, phone and delivery address. Card details are handled solely by our payment providers and are never stored by us. You may request access, correction or deletion of your data by email. Template text: align with NDPR requirements.</p>'),
+            terms: () => txt('Terms & conditions', 'Legal', '<p class="lead">By ordering you agree to provide accurate information and to pay the total shown at checkout. Prices are in Nigerian naira. Orders are confirmed only after payment is verified. Returns follow our returns policy. Template text only.</p>')
+        };
+        /* ---------- 8 Router ---------- */
+        const routes = { '': home, home, shop: () => shopV('shop'), women: () => shopV('women'), men: () => shopV('men'), kids: () => shopV('kids'), new: () => shopV('new'), best: () => shopV('best'), sale: () => shopV('sale'), product: prod, cart: cartV, checkout: chk, login: () => authV(false), register: () => authV(true), account, orders: ordersV, order: orderV, wishlist: wishV, about, contact, ...Object.fromEntries(Object.entries(PG)) };
+        const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .1 }) : null;
+        let first = true;
+        function route() {
+            const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), [p = '', a] = path.split('/'); if (!['shop', 'women', 'men', 'kids', 'new', 'best', 'sale'].includes(p)) fscope = ''; else if (p === 'shop' && qs) { fscope = '' }
+            const pg = (routes[p] || nf)(a); q('#ldp')?.remove(); q('#app').innerHTML = pg.h; document.title = `${pg.t} | VELORA`; scrollTo(0, 0);
+            qa('nav a').forEach(l => l.getAttribute('href') === '#/' + p ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+            pg.i?.(); sync(); qa('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in')); q('#nav').classList.remove('open'); q('.burger').setAttribute('aria-expanded', 'false'); if (!first) q('#app').focus({ preventScroll: true }); first = false
+        }
+        /* ---------- 9 Events ---------- */
+        const val = f => { let ok = true; qa('[required],[pattern]', f).forEach(el => { const v = el.value.trim(); const bad = (el.required && !v) || !el.checkValidity() || (el.type === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)) || (el.dataset.v === 'ngphone' && !/^(\+234|0)[789]\d{9}$/.test(v.replace(/[\s-]/g, ''))) || (el.name === 'confirm' && v !== q('#f-password').value); el.setAttribute('aria-invalid', bad); const m = el.parentElement.querySelector('.err'); if (m) m.textContent = bad ? (el.dataset.err || 'Please complete this field') : ''; if (bad) { if (ok) el.focus(); ok = false } }); return ok };
+        document.addEventListener('submit', async e => {
+            const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault(); const k = f.dataset.form;
+            if (k === 'coupon') { const c = f.code.value.trim().toUpperCase(); if (!c) { coupon = ''; save(); route(); return } if (!COUPONS[c]) { toast('Invalid coupon code'); return } coupon = c; save(); toast('Coupon applied'); route(); return }
+            if (k === 'track') { if (val(f)) go('#/order/' + f.ref.value.trim().toUpperCase()); return }
+            if (!val(f)) return; const d = Object.fromEntries(new FormData(f));
+            if (k === 'news') { store.set('news', [...store.get('news', []), d.email]); toast('Thank you for subscribing'); f.reset() }
+            if (k === 'contact') { const ok = q('#ok'); ok.innerHTML = `<h3>Thank you, ${esc(d.name)}.</h3><p class="lead">Demo form: nothing was sent. A live site would email the team.</p>`; ok.hidden = false; ok.focus(); f.reset() }
+            if (k === 'addr') { store.set('addr', [...store.get('addr', []), d.a]); route() }
+            if (k === 'register') { const us = store.get('users', []); if (us.some(u => u.email === d.email.toLowerCase())) { q('#auth-err').textContent = 'An account with this email already exists.'; return } const u = { name: d.name, email: d.email.toLowerCase(), phone: d.phone, h: await hash(d.password) }; store.set('users', [...us, u]); session = { name: u.name, email: u.email, phone: u.phone }; save(); toast('Account created'); go('#/account') }
+            if (k === 'login') { const u = store.get('users', []).find(x => x.email === d.email.toLowerCase()); if (!u || u.h !== await hash(d.password)) { q('#auth-err').textContent = 'Email or password is incorrect.'; return } session = { name: u.name, email: u.email, phone: u.phone }; save(); go('#/account') }
+            if (k === 'checkout') {
+                const c = calc(d.state); if (!c.lines.length) return; const ref = 'VEL-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+                q('#place').disabled = true; q('#pay-err').textContent = '';
+                startPayment({ ref, date: new Date().toLocaleString('en-NG'), status: 'pending', provider: d.provider, method: d.method, coupon, items: c.lines.map(l => ({ id: l.id, size: l.size, color: l.color, qty: l.qty })), sub: c.sub, disc: c.disc, fee: c.fee, total: c.total, customer: { name: d.name, email: d.email, phone: d.phone, state: d.state, city: d.city, address: d.address, postal: d.postal } })
+            }
+        });
+        document.addEventListener('click', e => {
+            const t = e.target.closest('button,a'); if (!t) return; const d = t.dataset;
+            if (d.wl) { wish = inWl(d.wl) ? wish.filter(x => x !== d.wl) : [...wish, d.wl]; save(); sync(); toast(inWl(d.wl) ? 'Saved to wishlist' : 'Removed from wishlist'); if (q('[data-mv]') && !inWl(d.wl)) route() }
+            else if (d.th !== undefined) { const p = byId(q('#pp').dataset.id); q('#gm').src = img(p.imgs[+d.th], 900, 1125); qa('.th').forEach(b => b.setAttribute('aria-current', b === t)) }
+            else if (d.size) pset('size', d.size); else if (d.color) pset('color', d.color); else if (d.q) pset('qty', +d.q);
+            else if (d.add || d.buy) { const s = pdata(); if (!s) return; cartAdd(s.id, s.size, s.color, s.qty); if (d.buy) go('#/checkout'); else toast('Added to your bag') }
+            else if (d.cq) { const [k, n] = [d.cq.slice(0, d.cq.lastIndexOf('|')), +d.cq.split('|').pop()], l = cart.find(x => x.k === k); if (l) { l.qty += n; if (l.qty < 1) cart = cart.filter(x => x !== l); l.qty = Math.min(l.qty, 10); save(); route() } }
+            else if (d.rm) { cart = cart.filter(x => x.k !== d.rm); save(); route() }
+            else if (d.mv) { const p = byId(d.mv); if (p.sizes.length === 1 && p.colors.length === 1) { cartAdd(p.id, p.sizes[0], p.colors[0].n); wish = wish.filter(x => x !== p.id); save(); route(); toast('Moved to bag') } else go('#/product/' + p.id) }
+            else if (d.sl) q('#sl').scrollBy({ left: d.sl * 340, behavior: 'smooth' });
+            else if (d.open) q('#' + d.open).showModal(); else if (d.close) q('#' + d.close).close();
+            else if (d.dp) { q('#dp').close(); finish(q('#dp').dataset.ref, d.dp, false) }
+            else if (d.logout) { session = null; save(); go('#/home') }
+            else if (d.deladdr) { const a = store.get('addr', []); a.splice(+d.deladdr, 1); store.set('addr', a); route() }
+            else if (t.classList.contains('burger')) { const o = q('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', o) }
+        });
+        document.addEventListener('change', e => { if (e.target.id === 'nl') store.set('nl', e.target.checked) });
+        document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG') { t.style.visibility = 'hidden'; t.parentElement.style.background = 'var(--stone)' } }, true);
+        q('#waf').href = wa('Hello VELORA, I have a question about your collection.');
+        addEventListener('hashchange', route);
+        (async () => { if (!(await handleReturn())) route() })();
+    </script>
+</body>
+
+</html>
